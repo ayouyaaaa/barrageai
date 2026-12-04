@@ -2,7 +2,8 @@
 
 Usage :
     python src/ingestion/fetch_ckan.py search            # liste les datasets trouvés
-    python src/ingestion/fetch_ckan.py download <id>     # télécharge les ressources CSV/XLS d'un dataset
+    python src/ingestion/fetch_ckan.py download <id>
+        # télécharge les ressources CSV/XLS d'un dataset
 """
 import os
 import sys
