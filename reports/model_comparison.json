@@ -1,0 +1,49 @@
+{
+  "status": "experimental",
+  "target": "taux_remplissage",
+  "horizon_days": 1,
+  "selected_model_by_validation": "persistence",
+  "data": {
+    "mesures": 460,
+    "barrages": 5,
+    "debut": "2026-08-01",
+    "fin": "2026-10-31",
+    "jours_historique": 92
+  },
+  "split": {
+    "entrainement": 295,
+    "validation": 45,
+    "test": 85,
+    "debut_test": "2026-10-15",
+    "fin_test": "2026-10-31"
+  },
+  "modeles": {
+    "persistence": {
+      "validation_mae_points": 0.354,
+      "test_mae_points": 0.157059,
+      "test_observations": 85,
+      "artefact": "persistence.json"
+    },
+    "ridge": {
+      "validation_mae_points": 0.37846,
+      "test_mae_points": 0.103975,
+      "test_observations": 85,
+      "artefact": "ridge.joblib"
+    },
+    "random_forest": {
+      "validation_mae_points": 0.482606,
+      "test_mae_points": 0.695932,
+      "test_observations": 85,
+      "artefact": "random_forest.joblib"
+    },
+    "flaml_automl": {
+      "validation_mae_points": 1.057987,
+      "test_mae_points": 1.088422,
+      "test_observations": 85,
+      "artefact": "flaml_automl.joblib"
+    }
+  },
+  "warnings": [
+    "Historique de 92 jours seulement; 365 jours minimum recommandés."
+  ]
+}

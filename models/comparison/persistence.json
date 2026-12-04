@@ -1,0 +1,8 @@
+{
+  "model_type": "persistence",
+  "target": "taux_remplissage",
+  "horizon_days": 1,
+  "features": [
+    "lag_1"
+  ]
+}

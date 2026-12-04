@@ -1,0 +1,57 @@
+{
+  "status": "passed_with_warnings",
+  "source": "Data.gov.ma",
+  "mesures": 460,
+  "barrages": 5,
+  "debut": "2026-08-01",
+  "fin": "2026-10-31",
+  "jours_historique": 92,
+  "valeurs_manquantes": {
+    "capacite": 0,
+    "reserve": 0,
+    "taux_remplissage": 0
+  },
+  "jours_manquants_total": 0,
+  "ecart_taux_max_points": 0.004996,
+  "series": [
+    {
+      "barrage": "Abou El Abess Sebti",
+      "mesures": 92,
+      "debut": "2026-08-01",
+      "fin": "2026-10-31",
+      "jours_manquants": 0
+    },
+    {
+      "barrage": "Bge My abdrhmane",
+      "mesures": 92,
+      "debut": "2026-08-01",
+      "fin": "2026-10-31",
+      "jours_manquants": 0
+    },
+    {
+      "barrage": "Lalla Takerkoust",
+      "mesures": 92,
+      "debut": "2026-08-01",
+      "fin": "2026-10-31",
+      "jours_manquants": 0
+    },
+    {
+      "barrage": "Sd Mohamed Ben Slimane El Jazouli",
+      "mesures": 92,
+      "debut": "2026-08-01",
+      "fin": "2026-10-31",
+      "jours_manquants": 0
+    },
+    {
+      "barrage": "Yacoub El Mansour",
+      "mesures": 92,
+      "debut": "2026-08-01",
+      "fin": "2026-10-31",
+      "jours_manquants": 0
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Historique de 92 jours seulement; 365 jours minimum recommandés pour évaluer un modèle."
+  ]
+}

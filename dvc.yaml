@@ -1,0 +1,55 @@
+stages:
+  normalize:
+    cmd: python -m src.ingestion.normalize_ckan
+    deps:
+      - data/raw
+      - src/ingestion/normalize_ckan.py
+    outs:
+      - data/processed/barrages_journaliers.csv
+  validate:
+    cmd: python -m src.ingestion.validate_dataset
+    deps:
+      - data/processed/barrages_journaliers.csv
+      - src/ingestion/load_postgres.py
+      - src/ingestion/validate_dataset.py
+    metrics:
+      - data/processed/quality_report.json:
+          cache: false
+  train_baseline:
+    cmd: python -m src.modeling.train_baseline
+    deps:
+      - data/processed/barrages_journaliers.csv
+      - data/processed/quality_report.json
+      - requirements.txt
+      - src/ingestion/load_postgres.py
+      - src/modeling/train_baseline.py
+      - params.yaml
+    params:
+      - baseline
+    outs:
+      - models/baseline.json
+      - reports/test_predictions.csv
+    metrics:
+      - reports/baseline_metrics.json:
+          cache: false
+  compare_models:
+    cmd: python -m src.modeling.compare_models
+    deps:
+      - data/processed/barrages_journaliers.csv
+      - data/processed/quality_report.json
+      - requirements.txt
+      - src/ingestion/load_postgres.py
+      - src/modeling/compare_models.py
+      - src/modeling/train_baseline.py
+      - params.yaml
+    params:
+      - baseline.validation_fraction
+      - baseline.test_fraction
+      - baseline.minimum_history_days
+      - comparison
+    outs:
+      - models/comparison
+      - reports/model_comparison_predictions.csv
+    metrics:
+      - reports/model_comparison.json:
+          cache: false

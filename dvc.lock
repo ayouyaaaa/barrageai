@@ -1,0 +1,89 @@
+schema: '2.0'
+stages:
+  normalize:
+    cmd: python -m src.ingestion.normalize_ckan
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 58a566103fab6b61289542e0a071baa4.dir
+      size: 3981022
+      nfiles: 4
+    - path: src/ingestion/normalize_ckan.py
+      hash: md5
+      md5: c76c95509bdb40cd0654ce6aa0891eae
+      size: 9264
+    outs:
+    - path: data/processed/barrages_journaliers.csv
+      hash: md5
+      md5: 509050423ce21a21bef7e2f270f10a28
+      size: 27525
+  validate:
+    cmd: python -m src.ingestion.validate_dataset
+    deps:
+    - path: data/processed/barrages_journaliers.csv
+      hash: md5
+      md5: 509050423ce21a21bef7e2f270f10a28
+      size: 27525
+    - path: src/ingestion/load_postgres.py
+      hash: md5
+      md5: dfdce35ef5149ac80210c75831100130
+      size: 6422
+    - path: src/ingestion/validate_dataset.py
+      hash: md5
+      md5: 992ead5b20344094158dc9b489ed984d
+      size: 5202
+    outs:
+    - path: data/processed/quality_report.json
+      hash: md5
+      md5: 7a647d87ef8b44ac6cceade377771c4b
+      size: 1279
+  train_baseline:
+    cmd: python -m src.modeling.train_baseline
+    deps:
+    - path: data/processed/barrages_journaliers.csv
+      hash: md5
+      md5: 509050423ce21a21bef7e2f270f10a28
+      size: 27525
+    - path: data/processed/quality_report.json
+      hash: md5
+      md5: 7a647d87ef8b44ac6cceade377771c4b
+      size: 1279
+    - path: params.yaml
+      hash: md5
+      md5: 85643e6456f0898b5c498687a91524be
+      size: 117
+    - path: requirements.txt
+      hash: md5
+      md5: 35737435adcabf7dd75e4e6f9aa28608
+      size: 97
+    - path: src/ingestion/load_postgres.py
+      hash: md5
+      md5: dfdce35ef5149ac80210c75831100130
+      size: 6422
+    - path: src/modeling/train_baseline.py
+      hash: md5
+      md5: a856c5e899dba539a010f04ed2e10a2b
+      size: 11003
+    params:
+      params.yaml:
+        baseline:
+          window_candidates:
+          - 1
+          - 3
+          - 7
+          validation_fraction: 0.1
+          test_fraction: 0.2
+          minimum_history_days: 365
+    outs:
+    - path: models/baseline.json
+      hash: md5
+      md5: 84dd7c8d209b26cf5cbd72de4772df89
+      size: 1009
+    - path: reports/baseline_metrics.json
+      hash: md5
+      md5: f97ce8b2c5ed2633e03c6089969161ca
+      size: 1040
+    - path: reports/test_predictions.csv
+      hash: md5
+      md5: 3f0c344dcc1f0d01352590b6af796fe4
+      size: 4541

@@ -1,0 +1,44 @@
+{
+  "status": "experimental",
+  "target": "taux_remplissage",
+  "horizon_days": 1,
+  "mae_points": 0.160632,
+  "test_observations": 95,
+  "data": {
+    "mesures": 460,
+    "barrages": 5,
+    "debut": "2026-08-01",
+    "fin": "2026-10-31",
+    "jours_historique": 92
+  },
+  "barrages_details": {
+    "Abou El Abess Sebti": {
+      "mae_points": 0.040526,
+      "test_observations": 19,
+      "selected_window_days": 1
+    },
+    "Bge My abdrhmane": {
+      "mae_points": 0.09,
+      "test_observations": 19,
+      "selected_window_days": 1
+    },
+    "Lalla Takerkoust": {
+      "mae_points": 0.323684,
+      "test_observations": 19,
+      "selected_window_days": 1
+    },
+    "Sd Mohamed Ben Slimane El Jazouli": {
+      "mae_points": 0.092105,
+      "test_observations": 19,
+      "selected_window_days": 1
+    },
+    "Yacoub El Mansour": {
+      "mae_points": 0.256842,
+      "test_observations": 19,
+      "selected_window_days": 1
+    }
+  },
+  "warnings": [
+    "Historique de 92 jours seulement; 365 jours minimum recommandés."
+  ]
+}
