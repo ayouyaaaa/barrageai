@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h1>Modèle retenu</h1>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  {% if selected %}
+    <p>Modèle : <b>{{ selected.model }}</b> — statut : {{ selected.status }}<br>
+    MAE de validation : {{ selected.validation_mae_points }} points</p>
+    {% for w in selected.warnings %}<div class="warn">{{ w }}</div>{% endfor %}
+  {% endif %}
+</div>
+<div class="card">
+  <h2>Explicabilité</h2>
+  {% if explain %}
+    <p>Méthode : {{ explain.method }} (évaluée sur {{ explain.evaluation_split }})</p>
+    {% if columns %}
+    <table><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+      {% for f in features %}<tr>{% for c in columns %}<td>{{ f[c] }}</td>{% endfor %}</tr>{% endfor %}
+    </table>
+    {% endif %}
+    <p><small>{{ explain.interpretation }}</small></p>
+  {% else %}<p>Explicabilité indisponible.</p>{% endif %}
+</div>{% endblock %}

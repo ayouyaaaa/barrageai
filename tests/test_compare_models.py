@@ -2,8 +2,14 @@ import unittest
 from datetime import date, timedelta
 from decimal import Decimal
 
+import pandas as pd
+
 from src.ingestion.load_postgres import Measurement
-from src.modeling.compare_models import build_supervised_rows, split_rows
+from src.modeling.compare_models import (
+    _permutation_importance,
+    build_supervised_rows,
+    split_rows,
+)
 
 
 class ModelComparisonDataTests(unittest.TestCase):
@@ -44,6 +50,30 @@ class ModelComparisonDataTests(unittest.TestCase):
             max(row["date"] for row in validation),
             min(row["date"] for row in test),
         )
+
+    def test_persistence_explanation_ranks_previous_day_rate(self):
+        features = pd.DataFrame(
+            {
+                "lag_1": [50.0, 52.0, 54.0, 56.0],
+                "noise": [1.0, 1.0, 1.0, 1.0],
+            }
+        )
+        targets = [51.0, 53.0, 55.0, 57.0]
+
+        result = _permutation_importance(
+            "persistence",
+            None,
+            features,
+            targets,
+            {"lag_1": "Taux précédent"},
+            random_seed=42,
+        )
+
+        self.assertEqual(result["evaluation_split"], "validation")
+        self.assertEqual(result["features"][0]["feature"], "lag_1")
+        self.assertEqual(result["features"][0]["label"], "Taux précédent")
+        self.assertGreater(result["features"][0]["mean_mae_increase_points"], 0)
+        self.assertEqual(result["features"][1]["mean_mae_increase_points"], 0)
 
 
 if __name__ == "__main__":

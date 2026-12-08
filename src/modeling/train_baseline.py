@@ -9,9 +9,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-import mlflow
 import yaml
-from dotenv import load_dotenv
 
 from src.ingestion.load_postgres import Measurement, read_measurements
 
@@ -246,6 +244,9 @@ def _log_to_mlflow(
     metrics_path: Path,
     predictions_path: Path,
 ) -> None:
+    import mlflow
+    from dotenv import load_dotenv
+
     load_dotenv(PROJECT_ROOT / ".env")
     tracking_uri = os.getenv(
         "MLFLOW_TRACKING_URI",

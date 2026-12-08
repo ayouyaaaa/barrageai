@@ -84,18 +84,18 @@ date,barrage,modele,actual_taux_remplissage,predicted_taux_remplissage
 2026-10-29,Yacoub El Mansour,persistence,79.17,78.93
 2026-10-30,Yacoub El Mansour,persistence,79.37,79.17
 2026-10-31,Yacoub El Mansour,persistence,79.57,79.37
-2026-10-15,Abou El Abess Sebti,ridge,82.51,82.28517942110203
+2026-10-15,Abou El Abess Sebti,ridge,82.51,82.28517942110206
 2026-10-16,Abou El Abess Sebti,ridge,82.46,82.44152517990469
-2026-10-17,Abou El Abess Sebti,ridge,82.41,82.53061211984462
+2026-10-17,Abou El Abess Sebti,ridge,82.41,82.5306121198446
 2026-10-18,Abou El Abess Sebti,ridge,82.36,82.37724703797046
-2026-10-19,Abou El Abess Sebti,ridge,82.31,82.3213827826955
-2026-10-20,Abou El Abess Sebti,ridge,82.25,82.2734847506073
+2026-10-19,Abou El Abess Sebti,ridge,82.31,82.32138278269551
+2026-10-20,Abou El Abess Sebti,ridge,82.25,82.27348475060731
 2026-10-21,Abou El Abess Sebti,ridge,82.2,82.20651667297292
 2026-10-22,Abou El Abess Sebti,ridge,82.15,82.16932772908011
-2026-10-23,Abou El Abess Sebti,ridge,82.11,82.11984721179769
+2026-10-23,Abou El Abess Sebti,ridge,82.11,82.1198472117977
 2026-10-24,Abou El Abess Sebti,ridge,82.05,82.09009214930383
 2026-10-25,Abou El Abess Sebti,ridge,82.05,82.0091334558701
-2026-10-26,Abou El Abess Sebti,ridge,82.05,82.07057178592004
+2026-10-26,Abou El Abess Sebti,ridge,82.05,82.07057178592005
 2026-10-27,Abou El Abess Sebti,ridge,82.05,82.06183359627535
 2026-10-28,Abou El Abess Sebti,ridge,82.05,82.0554498582828
 2026-10-29,Abou El Abess Sebti,ridge,82.05,82.05176038042435
@@ -105,36 +105,36 @@ date,barrage,modele,actual_taux_remplissage,predicted_taux_remplissage
 2026-10-16,Bge My abdrhmane,ridge,80.92,80.98548307028041
 2026-10-17,Bge My abdrhmane,ridge,80.79,80.90208111805768
 2026-10-18,Bge My abdrhmane,ridge,80.73,80.71153044327482
-2026-10-19,Bge My abdrhmane,ridge,80.66,80.73433159893578
-2026-10-20,Bge My abdrhmane,ridge,80.6,80.65102647759912
+2026-10-19,Bge My abdrhmane,ridge,80.66,80.7343315989358
+2026-10-20,Bge My abdrhmane,ridge,80.6,80.65102647759913
 2026-10-21,Bge My abdrhmane,ridge,80.47,80.60007819292257
-2026-10-22,Bge My abdrhmane,ridge,80.34,80.3984203428546
+2026-10-22,Bge My abdrhmane,ridge,80.34,80.39842034285462
 2026-10-23,Bge My abdrhmane,ridge,80.21,80.27991020283478
 2026-10-24,Bge My abdrhmane,ridge,80.08,80.16343891370666
 2026-10-25,Bge My abdrhmane,ridge,79.95,80.04081700101715
 2026-10-26,Bge My abdrhmane,ridge,79.89,79.91530178464865
 2026-10-27,Bge My abdrhmane,ridge,79.82,79.9237529791303
-2026-10-28,Bge My abdrhmane,ridge,79.76,79.8325883286577
+2026-10-28,Bge My abdrhmane,ridge,79.76,79.83258832865772
 2026-10-29,Bge My abdrhmane,ridge,79.63,79.77667381852423
-2026-10-30,Bge My abdrhmane,ridge,79.56,79.57416151566898
-2026-10-31,Bge My abdrhmane,ridge,79.47,79.57604295527221
+2026-10-30,Bge My abdrhmane,ridge,79.56,79.57416151566899
+2026-10-31,Bge My abdrhmane,ridge,79.47,79.57604295527223
 2026-10-15,Lalla Takerkoust,ridge,64.31,64.15420957851711
-2026-10-16,Lalla Takerkoust,ridge,63.89,64.31969587119016
-2026-10-17,Lalla Takerkoust,ridge,63.55,63.68644932366658
-2026-10-18,Lalla Takerkoust,ridge,63.06,63.376642416329695
-2026-10-19,Lalla Takerkoust,ridge,62.73,62.758457262817714
-2026-10-20,Lalla Takerkoust,ridge,62.31,62.6249275341922
-2026-10-21,Lalla Takerkoust,ridge,61.82,62.122931866986505
-2026-10-22,Lalla Takerkoust,ridge,61.33,61.57029719505709
-2026-10-23,Lalla Takerkoust,ridge,60.93,61.10876659319785
-2026-10-24,Lalla Takerkoust,ridge,61.17,60.81396383617765
-2026-10-25,Lalla Takerkoust,ridge,60.93,61.68091282058927
+2026-10-16,Lalla Takerkoust,ridge,63.89,64.31969587119015
+2026-10-17,Lalla Takerkoust,ridge,63.55,63.68644932366657
+2026-10-18,Lalla Takerkoust,ridge,63.06,63.37664241632969
+2026-10-19,Lalla Takerkoust,ridge,62.73,62.7584572628177
+2026-10-20,Lalla Takerkoust,ridge,62.31,62.624927534192196
+2026-10-21,Lalla Takerkoust,ridge,61.82,62.12293186698649
+2026-10-22,Lalla Takerkoust,ridge,61.33,61.57029719505708
+2026-10-23,Lalla Takerkoust,ridge,60.93,61.10876659319784
+2026-10-24,Lalla Takerkoust,ridge,61.17,60.813963836177635
+2026-10-25,Lalla Takerkoust,ridge,60.93,61.68091282058925
 2026-10-26,Lalla Takerkoust,ridge,60.53,60.839656908034215
 2026-10-27,Lalla Takerkoust,ridge,60.28,60.28554685438293
-2026-10-28,Lalla Takerkoust,ridge,59.89,60.231212124408415
+2026-10-28,Lalla Takerkoust,ridge,59.89,60.23121212440841
 2026-10-29,Lalla Takerkoust,ridge,59.81,59.72927987519404
-2026-10-30,Lalla Takerkoust,ridge,59.73,60.0083993275683
-2026-10-31,Lalla Takerkoust,ridge,59.65,59.86748899716198
+2026-10-30,Lalla Takerkoust,ridge,59.73,60.008399327568284
+2026-10-31,Lalla Takerkoust,ridge,59.65,59.86748899716197
 2026-10-15,Sd Mohamed Ben Slimane El Jazouli,ridge,67.98,68.07023937699621
 2026-10-16,Sd Mohamed Ben Slimane El Jazouli,ridge,67.9,67.98468031990541
 2026-10-17,Sd Mohamed Ben Slimane El Jazouli,ridge,67.79,67.89177175393718
@@ -145,40 +145,40 @@ date,barrage,modele,actual_taux_remplissage,predicted_taux_remplissage
 2026-10-22,Sd Mohamed Ben Slimane El Jazouli,ridge,67.34,67.48710226888036
 2026-10-23,Sd Mohamed Ben Slimane El Jazouli,ridge,67.2,67.26328353955259
 2026-10-24,Sd Mohamed Ben Slimane El Jazouli,ridge,67.13,67.16328189884078
-2026-10-25,Sd Mohamed Ben Slimane El Jazouli,ridge,67.04,67.17252275726288
+2026-10-25,Sd Mohamed Ben Slimane El Jazouli,ridge,67.04,67.17252275726287
 2026-10-26,Sd Mohamed Ben Slimane El Jazouli,ridge,66.9,67.05505322339006
 2026-10-27,Sd Mohamed Ben Slimane El Jazouli,ridge,66.77,66.86192300627314
 2026-10-28,Sd Mohamed Ben Slimane El Jazouli,ridge,66.7,66.74830127620447
 2026-10-29,Sd Mohamed Ben Slimane El Jazouli,ridge,66.65,66.74473591693172
 2026-10-30,Sd Mohamed Ben Slimane El Jazouli,ridge,66.51,66.70996437412236
 2026-10-31,Sd Mohamed Ben Slimane El Jazouli,ridge,66.43,66.4717796361168
-2026-10-15,Yacoub El Mansour,ridge,75.51,75.5281874304762
-2026-10-16,Yacoub El Mansour,ridge,75.7,75.77455954685368
+2026-10-15,Yacoub El Mansour,ridge,75.51,75.52818743047621
+2026-10-16,Yacoub El Mansour,ridge,75.7,75.7745595468537
 2026-10-17,Yacoub El Mansour,ridge,75.94,75.90614369491963
 2026-10-18,Yacoub El Mansour,ridge,76.21,76.19585180583562
 2026-10-19,Yacoub El Mansour,ridge,76.45,76.48890453026071
 2026-10-20,Yacoub El Mansour,ridge,76.64,76.69126061953337
-2026-10-21,Yacoub El Mansour,ridge,76.84,76.82571353147054
+2026-10-21,Yacoub El Mansour,ridge,76.84,76.82571353147056
 2026-10-22,Yacoub El Mansour,ridge,77.03,77.0383981828575
 2026-10-23,Yacoub El Mansour,ridge,77.27,77.22232312594875
 2026-10-24,Yacoub El Mansour,ridge,77.74,77.51277361382847
 2026-10-25,Yacoub El Mansour,ridge,78.06,78.19281571337068
 2026-10-26,Yacoub El Mansour,ridge,78.34,78.3076828251868
-2026-10-27,Yacoub El Mansour,ridge,78.62,78.53672583745096
-2026-10-28,Yacoub El Mansour,ridge,78.93,78.8189061510061
-2026-10-29,Yacoub El Mansour,ridge,79.17,79.16545230565025
+2026-10-27,Yacoub El Mansour,ridge,78.62,78.53672583745097
+2026-10-28,Yacoub El Mansour,ridge,78.93,78.81890615100612
+2026-10-29,Yacoub El Mansour,ridge,79.17,79.16545230565026
 2026-10-30,Yacoub El Mansour,ridge,79.37,79.33911847838372
 2026-10-31,Yacoub El Mansour,ridge,79.57,79.4997146539883
-2026-10-15,Abou El Abess Sebti,random_forest,82.51,82.14477880100044
-2026-10-16,Abou El Abess Sebti,random_forest,82.46,82.10834609533335
-2026-10-17,Abou El Abess Sebti,random_forest,82.41,82.10485537893891
+2026-10-15,Abou El Abess Sebti,random_forest,82.51,82.17080124269697
+2026-10-16,Abou El Abess Sebti,random_forest,82.46,82.13436853702986
+2026-10-17,Abou El Abess Sebti,random_forest,82.41,82.13087782063542
 2026-10-18,Abou El Abess Sebti,random_forest,82.36,82.34877270628736
 2026-10-19,Abou El Abess Sebti,random_forest,82.31,82.34236727822936
 2026-10-20,Abou El Abess Sebti,random_forest,82.25,82.18224744426193
-2026-10-21,Abou El Abess Sebti,random_forest,82.2,82.08932553089095
-2026-10-22,Abou El Abess Sebti,random_forest,82.15,82.08177899981624
-2026-10-23,Abou El Abess Sebti,random_forest,82.11,82.08908585237268
-2026-10-24,Abou El Abess Sebti,random_forest,82.05,82.08908585237268
+2026-10-21,Abou El Abess Sebti,random_forest,82.2,82.0857402471957
+2026-10-22,Abou El Abess Sebti,random_forest,82.15,82.07819371612099
+2026-10-23,Abou El Abess Sebti,random_forest,82.11,82.08550056867743
+2026-10-24,Abou El Abess Sebti,random_forest,82.05,82.08550056867743
 2026-10-25,Abou El Abess Sebti,random_forest,82.05,81.97972808922525
 2026-10-26,Abou El Abess Sebti,random_forest,82.05,81.97972808922525
 2026-10-27,Abou El Abess Sebti,random_forest,82.05,81.97972808922525
@@ -186,57 +186,57 @@ date,barrage,modele,actual_taux_remplissage,predicted_taux_remplissage
 2026-10-29,Abou El Abess Sebti,random_forest,82.05,81.97972808922525
 2026-10-30,Abou El Abess Sebti,random_forest,82.05,81.97972808922525
 2026-10-31,Abou El Abess Sebti,random_forest,82.05,81.97972808922525
-2026-10-15,Bge My abdrhmane,random_forest,80.99,80.68450892050822
-2026-10-16,Bge My abdrhmane,random_forest,80.92,80.68777084882566
-2026-10-17,Bge My abdrhmane,random_forest,80.79,80.62774889235983
-2026-10-18,Bge My abdrhmane,random_forest,80.73,79.6685552476058
-2026-10-19,Bge My abdrhmane,random_forest,80.66,79.6685552476058
-2026-10-20,Bge My abdrhmane,random_forest,80.6,79.6685552476058
-2026-10-21,Bge My abdrhmane,random_forest,80.47,78.92465240732058
-2026-10-22,Bge My abdrhmane,random_forest,80.34,78.90588172509968
-2026-10-23,Bge My abdrhmane,random_forest,80.21,78.90588172509968
-2026-10-24,Bge My abdrhmane,random_forest,80.08,78.83378856301334
-2026-10-25,Bge My abdrhmane,random_forest,79.95,78.83378856301334
-2026-10-26,Bge My abdrhmane,random_forest,79.89,78.802304981701
-2026-10-27,Bge My abdrhmane,random_forest,79.82,78.802304981701
-2026-10-28,Bge My abdrhmane,random_forest,79.76,78.79332752723629
-2026-10-29,Bge My abdrhmane,random_forest,79.63,78.79332752723629
-2026-10-30,Bge My abdrhmane,random_forest,79.56,78.79332752723629
-2026-10-31,Bge My abdrhmane,random_forest,79.47,78.74820792224892
-2026-10-15,Lalla Takerkoust,random_forest,64.31,64.20254834197354
-2026-10-16,Lalla Takerkoust,random_forest,63.89,64.01701833293404
-2026-10-17,Lalla Takerkoust,random_forest,63.55,63.925065061638286
+2026-10-15,Bge My abdrhmane,random_forest,80.99,80.7100734423963
+2026-10-16,Bge My abdrhmane,random_forest,80.92,80.71333537071374
+2026-10-17,Bge My abdrhmane,random_forest,80.79,80.65331341424792
+2026-10-18,Bge My abdrhmane,random_forest,80.73,79.66675259467864
+2026-10-19,Bge My abdrhmane,random_forest,80.66,79.66675259467864
+2026-10-20,Bge My abdrhmane,random_forest,80.6,79.66675259467864
+2026-10-21,Bge My abdrhmane,random_forest,80.47,78.93421651601714
+2026-10-22,Bge My abdrhmane,random_forest,80.34,78.91544583379626
+2026-10-23,Bge My abdrhmane,random_forest,80.21,78.91544583379626
+2026-10-24,Bge My abdrhmane,random_forest,80.08,78.84335267170992
+2026-10-25,Bge My abdrhmane,random_forest,79.95,78.84335267170992
+2026-10-26,Bge My abdrhmane,random_forest,79.89,78.81186909039758
+2026-10-27,Bge My abdrhmane,random_forest,79.82,78.81186909039758
+2026-10-28,Bge My abdrhmane,random_forest,79.76,78.79349751371691
+2026-10-29,Bge My abdrhmane,random_forest,79.63,78.79349751371691
+2026-10-30,Bge My abdrhmane,random_forest,79.56,78.79349751371691
+2026-10-31,Bge My abdrhmane,random_forest,79.47,78.74837790872957
+2026-10-15,Lalla Takerkoust,random_forest,64.31,64.21004670219916
+2026-10-16,Lalla Takerkoust,random_forest,63.89,64.0248334975674
+2026-10-17,Lalla Takerkoust,random_forest,63.55,63.93256342186392
 2026-10-18,Lalla Takerkoust,random_forest,63.06,63.85262533120932
-2026-10-19,Lalla Takerkoust,random_forest,62.73,63.88749040330654
+2026-10-19,Lalla Takerkoust,random_forest,62.73,63.880915891959305
 2026-10-20,Lalla Takerkoust,random_forest,62.31,62.857173606352355
-2026-10-21,Lalla Takerkoust,random_forest,61.82,62.21754671440329
-2026-10-22,Lalla Takerkoust,random_forest,61.33,62.113575192598965
-2026-10-23,Lalla Takerkoust,random_forest,60.93,61.96296627055115
-2026-10-24,Lalla Takerkoust,random_forest,61.17,61.76705799917431
+2026-10-21,Lalla Takerkoust,random_forest,61.82,62.20347384283042
+2026-10-22,Lalla Takerkoust,random_forest,61.33,62.099502321026094
+2026-10-23,Lalla Takerkoust,random_forest,60.93,61.94889339897828
+2026-10-24,Lalla Takerkoust,random_forest,61.17,61.75298512760144
 2026-10-25,Lalla Takerkoust,random_forest,60.93,61.619932007217294
 2026-10-26,Lalla Takerkoust,random_forest,60.53,61.494132629280976
-2026-10-27,Lalla Takerkoust,random_forest,60.28,61.618739287162434
+2026-10-27,Lalla Takerkoust,random_forest,60.28,61.60466641558956
 2026-10-28,Lalla Takerkoust,random_forest,59.89,61.56118142655263
-2026-10-29,Lalla Takerkoust,random_forest,59.81,61.618739287162434
+2026-10-29,Lalla Takerkoust,random_forest,59.81,61.60466641558956
 2026-10-30,Lalla Takerkoust,random_forest,59.73,61.580429241464536
 2026-10-31,Lalla Takerkoust,random_forest,59.65,61.580429241464536
-2026-10-15,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.98,68.12559310281091
-2026-10-16,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.9,68.08661837640946
-2026-10-17,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.79,67.94135784521296
-2026-10-18,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.71,67.89678439102806
-2026-10-19,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.65,67.87113820666318
-2026-10-20,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.59,67.82811668726524
-2026-10-21,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.5,67.7945080331096
-2026-10-22,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.34,67.77046428343287
-2026-10-23,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.2,67.55747788355433
-2026-10-24,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.13,67.56456546092313
-2026-10-25,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.04,67.675538470325
-2026-10-26,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.9,67.675538470325
-2026-10-27,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.77,67.49538363805625
-2026-10-28,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.7,67.52181358877606
-2026-10-29,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.65,67.53861166516768
-2026-10-30,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.51,66.06386373138372
-2026-10-31,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.43,66.0245526111073
+2026-10-15,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.98,68.14532713140858
+2026-10-16,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.9,68.10635240500712
+2026-10-17,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.79,67.96109187381063
+2026-10-18,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.71,67.90950617051118
+2026-10-19,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.65,67.8838599861463
+2026-10-20,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.59,67.84083846674838
+2026-10-21,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.5,67.80722981259271
+2026-10-22,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.34,67.78318606291602
+2026-10-23,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.2,67.57019966303744
+2026-10-24,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.13,67.57728724040626
+2026-10-25,Sd Mohamed Ben Slimane El Jazouli,random_forest,67.04,67.68826024980812
+2026-10-26,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.9,67.68826024980812
+2026-10-27,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.77,67.5081054175394
+2026-10-28,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.7,67.53453536825917
+2026-10-29,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.65,67.53941458068651
+2026-10-30,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.51,66.05716828667693
+2026-10-31,Sd Mohamed Ben Slimane El Jazouli,random_forest,66.43,66.01785716640049
 2026-10-15,Yacoub El Mansour,random_forest,75.51,74.8837781013942
 2026-10-16,Yacoub El Mansour,random_forest,75.7,75.288156750053
 2026-10-17,Yacoub El Mansour,random_forest,75.94,75.39241538429994
@@ -248,12 +248,12 @@ date,barrage,modele,actual_taux_remplissage,predicted_taux_remplissage
 2026-10-23,Yacoub El Mansour,random_forest,77.27,75.80121305224868
 2026-10-24,Yacoub El Mansour,random_forest,77.74,75.85280760665641
 2026-10-25,Yacoub El Mansour,random_forest,78.06,76.16130909902041
-2026-10-26,Yacoub El Mansour,random_forest,78.34,76.93725864666467
-2026-10-27,Yacoub El Mansour,random_forest,78.62,77.00414296404973
-2026-10-28,Yacoub El Mansour,random_forest,78.93,78.2464517980227
-2026-10-29,Yacoub El Mansour,random_forest,79.17,78.5991062890276
-2026-10-30,Yacoub El Mansour,random_forest,79.37,78.5991062890276
-2026-10-31,Yacoub El Mansour,random_forest,79.57,78.66851477415985
+2026-10-26,Yacoub El Mansour,random_forest,78.34,76.9486254082884
+2026-10-27,Yacoub El Mansour,random_forest,78.62,77.01550972567347
+2026-10-28,Yacoub El Mansour,random_forest,78.93,78.24662178450335
+2026-10-29,Yacoub El Mansour,random_forest,79.17,78.59927627550823
+2026-10-30,Yacoub El Mansour,random_forest,79.37,78.59927627550823
+2026-10-31,Yacoub El Mansour,random_forest,79.57,78.66868476064046
 2026-10-15,Abou El Abess Sebti,flaml_automl,82.51,82.29798843361853
 2026-10-16,Abou El Abess Sebti,flaml_automl,82.46,82.29798843361853
 2026-10-17,Abou El Abess Sebti,flaml_automl,82.41,82.29798843361853

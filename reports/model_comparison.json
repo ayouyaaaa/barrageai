@@ -3,6 +3,71 @@
   "target": "taux_remplissage",
   "horizon_days": 1,
   "selected_model_by_validation": "persistence",
+  "explainability": {
+    "method": "permutation_importance",
+    "evaluation_split": "validation",
+    "scoring": "mean_absolute_error",
+    "selected_model": "persistence",
+    "baseline_mae_points": 0.354,
+    "permutation_repeats": 5,
+    "interpretation": "Une hausse positive indique que la permutation augmente l'erreur de validation. Cette importance mesure une association prédictive, pas un effet causal.",
+    "features": [
+      {
+        "feature": "lag_1",
+        "label": "Taux de remplissage du jour précédent",
+        "mean_mae_increase_points": 6.593778,
+        "std_mae_increase_points": 0.448537
+      },
+      {
+        "feature": "barrage_0",
+        "label": "Barrage : Abou El Abess Sebti",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      },
+      {
+        "feature": "barrage_1",
+        "label": "Barrage : Bge My abdrhmane",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      },
+      {
+        "feature": "barrage_2",
+        "label": "Barrage : Lalla Takerkoust",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      },
+      {
+        "feature": "barrage_3",
+        "label": "Barrage : Sd Mohamed Ben Slimane El Jazouli",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      },
+      {
+        "feature": "barrage_4",
+        "label": "Barrage : Yacoub El Mansour",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      },
+      {
+        "feature": "delta_1",
+        "label": "Variation du taux depuis le jour précédent",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      },
+      {
+        "feature": "lag_oldest",
+        "label": "Taux de remplissage au début de la fenêtre",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      },
+      {
+        "feature": "mean_lookback",
+        "label": "Moyenne du taux sur la fenêtre historique",
+        "mean_mae_increase_points": 0.0,
+        "std_mae_increase_points": 0.0
+      }
+    ]
+  },
   "data": {
     "mesures": 460,
     "barrages": 5,
@@ -31,8 +96,8 @@
       "artefact": "ridge.joblib"
     },
     "random_forest": {
-      "validation_mae_points": 0.482606,
-      "test_mae_points": 0.695932,
+      "validation_mae_points": 0.479296,
+      "test_mae_points": 0.694719,
       "test_observations": 85,
       "artefact": "random_forest.joblib"
     },

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h1>Prévision du lendemain</h1>
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <table>
+    <tr><th>Barrage</th><th>Date</th><th>Taux prévu</th><th></th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.name }}</td>
+      {% if r.pred %}
+        <td>{{ r.pred.forecast_date }}</td>
+        <td>{{ '%.1f'|format(r.pred.predicted_fill_rate_pct) }} %</td>
+        <td><div class="bar"><span style="width:{{ [r.pred.predicted_fill_rate_pct, 100]|min }}%"></span></div></td>
+      {% else %}
+        <td colspan="3" class="err">{{ r.error }}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% if rows and rows[0].pred %}
+    <p>Modèle : <b>{{ rows[0].pred.model }}</b> ({{ rows[0].pred.status }})</p>
+    {% for w in rows[0].pred.warnings %}<div class="warn">{{ w }}</div>{% endfor %}
+  {% endif %}
+</div>{% endblock %}

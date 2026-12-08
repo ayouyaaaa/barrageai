@@ -3,8 +3,9 @@ import argparse
 import csv
 import json
 import os
+import random
 from pathlib import Path
-from statistics import mean
+from statistics import mean, pstdev
 from typing import Any
 
 import joblib
@@ -29,6 +30,13 @@ DEFAULT_MODEL_DIR = PROJECT_ROOT / "models" / "comparison"
 DEFAULT_METRICS = PROJECT_ROOT / "reports" / "model_comparison.json"
 DEFAULT_PREDICTIONS = PROJECT_ROOT / "reports" / "model_comparison_predictions.csv"
 NUMERIC_FEATURES = ("lag_1", "lag_oldest", "mean_lookback", "delta_1")
+PERMUTATION_REPEATS = 5
+FEATURE_LABELS = {
+    "lag_1": "Taux de remplissage du jour précédent",
+    "lag_oldest": "Taux de remplissage au début de la fenêtre",
+    "mean_lookback": "Moyenne du taux sur la fenêtre historique",
+    "delta_1": "Variation du taux depuis le jour précédent",
+}
 
 
 def build_supervised_rows(
@@ -104,6 +112,61 @@ def _features_frame(
         )
         records.append(record)
     return pd.DataFrame(records)
+
+
+def _permutation_importance(
+    model_name: str,
+    model: Any,
+    features: pd.DataFrame,
+    targets: list[float],
+    feature_labels: dict[str, str],
+    random_seed: int,
+) -> dict[str, Any]:
+    def predict(values: pd.DataFrame) -> Any:
+        if model_name == "persistence":
+            return values["lag_1"].to_list()
+        return model.predict(values)
+
+    baseline_mae = float(mean_absolute_error(targets, predict(features)))
+    generator = random.Random(random_seed)
+    feature_results = []
+    for feature in features.columns:
+        values = features[feature].to_list()
+        permuted_maes = []
+        for _ in range(PERMUTATION_REPEATS):
+            indices = list(range(len(values)))
+            generator.shuffle(indices)
+            permuted_features = features.copy()
+            permuted_features[feature] = [values[index] for index in indices]
+            permuted_maes.append(
+                float(mean_absolute_error(targets, predict(permuted_features)))
+            )
+        mae_increases = [score - baseline_mae for score in permuted_maes]
+        feature_results.append(
+            {
+                "feature": feature,
+                "label": feature_labels.get(feature, feature),
+                "mean_mae_increase_points": round(mean(mae_increases), 6),
+                "std_mae_increase_points": round(pstdev(mae_increases), 6),
+            }
+        )
+    feature_results.sort(
+        key=lambda result: (-result["mean_mae_increase_points"], result["feature"])
+    )
+    return {
+        "method": "permutation_importance",
+        "evaluation_split": "validation",
+        "scoring": "mean_absolute_error",
+        "selected_model": model_name,
+        "baseline_mae_points": round(baseline_mae, 6),
+        "permutation_repeats": PERMUTATION_REPEATS,
+        "interpretation": (
+            "Une hausse positive indique que la permutation augmente l'erreur "
+            "de validation. Cette importance mesure une association prédictive, "
+            "pas un effet causal."
+        ),
+        "features": feature_results,
+    }
 
 
 def _parameters(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -205,6 +268,18 @@ def compare_models(
         model_predictions[name] = test_prediction
 
     selected_model = min(validation_scores, key=validation_scores.__getitem__)
+    reservoir_feature_labels = {
+        f"barrage_{index}": f"Barrage : {name}"
+        for index, name in enumerate(reservoir_names)
+    }
+    explainability = _permutation_importance(
+        selected_model,
+        models[selected_model],
+        x_validation,
+        y_validation,
+        {**FEATURE_LABELS, **reservoir_feature_labels},
+        seed,
+    )
     start_date = min(entry.date for entry in measurements)
     end_date = max(entry.date for entry in measurements)
     history_days = (end_date - start_date).days + 1
@@ -220,6 +295,7 @@ def compare_models(
         "target": "taux_remplissage",
         "horizon_days": 1,
         "selected_model_by_validation": selected_model,
+        "explainability": explainability,
         "data": {
             "mesures": len(measurements),
             "barrages": len(reservoir_names),

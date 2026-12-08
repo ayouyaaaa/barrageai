@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: barrageai-api
+  labels:
+    app: barrageai-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: barrageai-api
+  template:
+    metadata:
+      labels:
+        app: barrageai-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: api
+          image: barrageai-api:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: KEYCLOAK_ISSUER
+              value: https://keycloak.example/realms/barrageai
+            - name: KEYCLOAK_JWKS_URL
+              value: https://keycloak.example/realms/barrageai/protocol/openid-connect/certs
+          ports:
+            - name: http
+              containerPort: 8001
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: barrageai-api
+  labels:
+    app: barrageai-api
+spec:
+  type: ClusterIP
+  selector:
+    app: barrageai-api
+  ports:
+    - name: http
+      port: 8001
+      targetPort: http

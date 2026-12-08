@@ -1,0 +1,30 @@
+{
+  "clientId": "barrageai-web",
+  "name": "BarrageAI Web (Flask)",
+  "enabled": true,
+  "protocol": "openid-connect",
+  "publicClient": true,
+  "standardFlowEnabled": true,
+  "directAccessGrantsEnabled": false,
+  "implicitFlowEnabled": false,
+  "redirectUris": ["http://127.0.0.1:8000/callback"],
+  "webOrigins": ["http://127.0.0.1:8000"],
+  "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "http://127.0.0.1:8000/"
+  },
+  "protocolMappers": [
+    {
+      "name": "barrageai-api-audience",
+      "protocol": "openid-connect",
+      "protocolMapper": "oidc-audience-mapper",
+      "consentRequired": false,
+      "config": {
+        "included.client.audience": "barrageai-api",
+        "access.token.claim": "true",
+        "id.token.claim": "false",
+        "userinfo.token.claim": "false"
+      }
+    }
+  ]
+}

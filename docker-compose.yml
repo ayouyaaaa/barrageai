@@ -15,38 +15,109 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio
-    command: server /data --console-address ":9001"
+    image: bitnamilegacy/minio:2025.5.24-debian-12-r5
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
     ports: ["9000:9000", "9001:9001"]
-    volumes: [minio_data:/data]
+    volumes: [minio_data:/bitnami/minio/data]
 
   minio-init:
-    image: minio/mc
-    depends_on: [minio]
-    entrypoint: >
-      /bin/sh -c "sleep 5;
-      mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD};
-      mc mb -p local/raw-data local/mlflow-artifacts;"
+    image: bitnamilegacy/minio-client:2025.5.21-debian-12-r4
+    depends_on:
+      minio: {condition: service_started}
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        until mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD}; do
+          sleep 2
+        done
+        mc mb --ignore-existing local/raw-data
+        mc mb --ignore-existing local/mlflow-artifacts
 
   mlflow:
     build: ./infra/mlflow
     depends_on:
       postgres: {condition: service_healthy}
-      minio-init: {condition: service_started}
+      minio-init: {condition: service_completed_successfully}
     environment:
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
       MLFLOW_S3_ENDPOINT_URL: http://minio:9000
     command: >
       mlflow server --host 0.0.0.0 --port 5000
-      --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/mlflow
+      --backend-store-uri       postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/mlflow
       --artifacts-destination s3://mlflow-artifacts
       --serve-artifacts
-    ports: ["5000:5000"]
+      --workers 1
+      --allowed-hosts mlflow:5000,localhost:5001,127.0.0.1:5001
+    ports: ["127.0.0.1:5001:5000"]
+
+  api:
+    image: barrageai-api:local
+    build:
+      context: .
+      dockerfile: infra/api/Dockerfile
+    environment:
+      KEYCLOAK_ISSUER: http://127.0.0.1:8082/realms/barrageai
+      KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/barrageai/protocol/openid-connect/certs
+      KEYCLOAK_AUTHORIZATION_URL: http://127.0.0.1:8082/realms/barrageai/protocol/openid-connect/auth
+      KEYCLOAK_TOKEN_URL: http://127.0.0.1:8082/realms/barrageai/protocol/openid-connect/token
+      KEYCLOAK_AUDIENCE: barrageai-api
+      KEYCLOAK_SWAGGER_CLIENT_ID: barrageai-swagger
+    ports: ["127.0.0.1:8002:8001"]
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.5
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-}
+      KC_HOSTNAME: http://127.0.0.1:8082
+      KC_HTTP_ENABLED: "true"
+    ports: ["127.0.0.1:8082:8080"]
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./infra/keycloak/realm-export.json:/opt/keycloak/data/import/barrageai-realm.json:ro
+    restart: unless-stopped
+
+  airflow:
+    build: ./infra/airflow
+    command: standalone
+    depends_on:
+      postgres: {condition: service_healthy}
+      mlflow: {condition: service_started}
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/airflow/dags
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/airflow
+      AIRFLOW__CORE__PARALLELISM: "1"
+      AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+      AIRFLOW__WEBSERVER__WORKERS: "1"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PYTHONPATH: /opt/airflow/project
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - .:/opt/airflow/project
+      - airflow_logs:/opt/airflow/logs
 
 volumes:
+  airflow_logs:
+  keycloak_data:
   pg_data:
   minio_data:

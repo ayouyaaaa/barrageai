@@ -7,7 +7,7 @@ Plateforme MLOps de prévision du taux de remplissage des barrages au Maroc à p
 1. `cp .env.example .env` puis changer les mots de passe
 2. `docker compose up -d --build`
 3. Interfaces :
-   - MLflow : http://localhost:5000
+   - MLflow (Compose) : http://127.0.0.1:5001
    - MinIO : http://localhost:9001
    - PostgreSQL : localhost:5432 (base `barrageai`)
 4. Créer et activer un environnement Python, puis installer les dépendances :
@@ -94,10 +94,115 @@ données et artefacts au premier appel; redémarrez-le après un nouvel entraîn
 ou une mise à jour des données. Cette API de démonstration n'est pas protégée par
 OAuth2 et doit rester locale jusqu'à la réalisation du TP10.
 
+## TP07 : orchestration avec Airflow
+
+Le DAG `barrageai_training_pipeline` réutilise les modules existants pour
+normaliser les fichiers présents dans `data/raw`, valider le CSV, entraîner la
+baseline puis comparer les modèles. Il est déclenché manuellement afin de ne pas
+télécharger ou remplacer les données sans contrôle.
+
+```sh
+docker compose up -d --build airflow
+```
+
+Ouvrez http://127.0.0.1:8081. Si vous ne connaissez pas le mot de passe du
+compte `admin`, réinitialisez-le interactivement :
+
+```sh
+docker compose exec airflow airflow users reset-password --username admin
+```
+
+Saisissez le nouveau mot de passe dans le terminal, puis connectez-vous avec
+l’identifiant `admin` et lancez
+`barrageai_training_pipeline` depuis l’interface Airflow. Le DAG journalise les
+runs de modèles dans le service MLflow de Compose. Le chargement PostgreSQL reste
+séparé, car il modifie une base externe.
+
+## TP08 : explicabilité des modèles (XAI)
+
+La comparaison ajoute au rapport `reports/model_comparison.json` une importance
+globale des variables du modèle retenu. Elle est calculée par permutation sur le
+jeu de validation : une hausse de MAE après permutation indique que le modèle
+s'appuie sur cette variable. Cette mesure décrit une association prédictive, pas
+un lien de cause à effet; des variables corrélées peuvent se partager l'importance.
+
+Après l'entraînement, l'API expose ce rapport. Une fois authentifié dans
+Swagger (voir TP10), ouvrez `/models/explainability` dans l'API locale
+(`http://127.0.0.1:8001/docs`) ou Compose (`http://127.0.0.1:8002/docs`). Pour
+le régénérer :
+
+```sh
+docker compose exec -T airflow python -m src.modeling.compare_models
+```
+
+Redémarrez l'API après le réentraînement pour recharger le rapport.
+
+## TP09 : conteneurs et Kubernetes
+
+L'API en conteneur utilise le CSV normalisé, le rapport et les modèles présents
+au moment de la construction. Après un nouvel entraînement, reconstruisez l'image.
+Le port hôte `8002` évite le conflit avec l'API locale sur `8001`.
+
+```sh
+docker compose up -d --build api
+```
+
+Ouvrez http://127.0.0.1:8002/docs. Après TP10, l'explicabilité et les autres
+routes métier s'utilisent depuis Swagger après authentification.
+Avant la construction, assurez-vous que `data/processed/barrages_journaliers.csv`
+et les artefacts de comparaison existent (par exemple après `dvc repro` et
+`python -m src.modeling.compare_models`).
+
+Pour un cluster local `kind`, construisez et chargez l'image avant d'appliquer
+les manifestes :
+
+```sh
+docker compose build api
+kind load docker-image barrageai-api:local
+kubectl apply -f k8s/api.yaml
+kubectl port-forward service/barrageai-api 8003:8001
+```
+
+Puis ouvrez http://127.0.0.1:8003/docs. Pour un autre cluster, publiez l'image
+dans un registre accessible et mettez à jour `image` dans `k8s/api.yaml`.
+Après TP10, remplacez aussi les valeurs d'exemple `KEYCLOAK_ISSUER` et
+`KEYCLOAK_JWKS_URL` dans ce manifeste par les URL de votre fournisseur Keycloak.
+
+## TP10 : sécurité OAuth2 avec Keycloak
+
+Les routes `/reservoirs`, `/models/selected`, `/models/explainability` et
+`/predictions/...` exigent un jeton d'accès Keycloak. L'API en valide la
+signature RS256, l'expiration, l'émetteur et l'audience. `/health` reste public
+pour les sondes de disponibilité. Swagger utilise Authorization Code avec PKCE ;
+aucun mot de passe utilisateur n'est enregistré par l'API.
+
+Ajoutez un mot de passe administrateur fort à votre fichier `.env` local (ne le
+commitez pas et ne le partagez pas). Les variables `KEYCLOAK_ADMIN` et
+`KEYCLOAK_ADMIN_PASSWORD` sont illustrées dans `.env.example`. Démarrez
+Keycloak :
+
+```sh
+docker compose up -d keycloak
+```
+
+Ouvrez `http://127.0.0.1:8082/admin`, connectez-vous avec les identifiants
+administrateur définis localement, sélectionnez le realm `barrageai`, puis
+créez un utilisateur et définissez-lui un mot de passe. Ensuite, reconstruisez
+et démarrez l'API :
+
+```sh
+docker compose up -d --build api
+```
+
+Ouvrez `http://127.0.0.1:8002/docs`, cliquez sur **Authorize** et connectez-vous
+avec l'utilisateur Keycloak. Pour une API démarrée localement avec Uvicorn,
+ouvrez `http://127.0.0.1:8001/docs`. Les ports 8001 (API locale), 8002 (Compose)
+et 8003 (Kubernetes via port-forward) sont autorisés pour Swagger.
+
+Pour un déploiement Kubernetes, configurez un Keycloak joignable par le cluster
+et adaptez `KEYCLOAK_ISSUER` et `KEYCLOAK_JWKS_URL` dans `k8s/api.yaml`; le
+nom DNS `keycloak` de Compose n'est pas accessible depuis un cluster distinct.
+
 ## Prochaines phases
-- TP07 : automatisation du workflow (Airflow)
-- TP08 : explicabilité (XAI)
-- TP09 : conteneurs et Kubernetes
-- TP10 : sécurisation de l'API avec OAuth2/Keycloak
 - TP11 : applications web et mobile
 - CI/CD et monitoring (Evidently, Prometheus, Grafana)

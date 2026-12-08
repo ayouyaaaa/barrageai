@@ -1,0 +1,9 @@
+openpyxl
+pandas
+psycopg2-binary
+python-dotenv
+PyYAML
+requests
+mlflow>=2.0,<3.0
+scikit-learn>=1.5,<2.0
+flaml[automl]>=2.0,<3.0

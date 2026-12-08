@@ -1,0 +1,12 @@
+fastapi==0.141.1
+flaml[automl]==2.8.0
+joblib==1.5.3
+lightgbm==4.7.0
+numpy==1.26.4
+pandas==2.1.4
+PyJWT[crypto]>=2.10,<3.0
+psycopg2-binary
+python-dotenv
+PyYAML==6.0.2
+scikit-learn==1.9.1
+uvicorn==0.55.0

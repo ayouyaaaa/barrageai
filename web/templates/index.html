@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="card">
+  <h1>Prévision du taux de remplissage des barrages</h1>
+  <p>BarrageAI utilise les données ouvertes de Data.gov.ma et un pipeline MLOps
+  (DVC, MLflow, Airflow, Docker, Kubernetes) pour prévoir le taux de remplissage
+  du lendemain. L'accès est protégé par OAuth2 (Keycloak).</p>
+  <a class="btn" href="{{ url_for('login') }}">Se connecter</a>
+</div>{% endblock %}

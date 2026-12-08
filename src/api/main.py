@@ -1,14 +1,22 @@
 """API locale de prédiction du taux de remplissage des barrages."""
 import json
+import os
 from datetime import timedelta
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, TypeAlias
 
 import joblib
+import jwt
 import pandas as pd
 import yaml
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.security import OAuth2AuthorizationCodeBearer
 from pydantic import BaseModel
+from jwt.exceptions import (
+    PyJWKClientConnectionError,
+    PyJWKClientError,
+    PyJWTError,
+)
 
 from src.ingestion.load_postgres import Measurement, read_measurements
 from src.modeling.train_baseline import _group_complete_series
@@ -25,6 +33,57 @@ MODEL_ARTIFACTS = {
     "random_forest": "random_forest.joblib",
     "flaml_automl": "flaml_automl.joblib",
 }
+KEYCLOAK_ISSUER = os.getenv(
+    "KEYCLOAK_ISSUER",
+    "http://127.0.0.1:8082/realms/barrageai",
+)
+KEYCLOAK_JWKS_URL = os.getenv(
+    "KEYCLOAK_JWKS_URL",
+    f"{KEYCLOAK_ISSUER}/protocol/openid-connect/certs",
+)
+KEYCLOAK_AUTHORIZATION_URL = os.getenv(
+    "KEYCLOAK_AUTHORIZATION_URL",
+    f"{KEYCLOAK_ISSUER}/protocol/openid-connect/auth",
+)
+KEYCLOAK_TOKEN_URL = os.getenv(
+    "KEYCLOAK_TOKEN_URL",
+    f"{KEYCLOAK_ISSUER}/protocol/openid-connect/token",
+)
+KEYCLOAK_AUDIENCE = os.getenv("KEYCLOAK_AUDIENCE", "barrageai-api")
+KEYCLOAK_SWAGGER_CLIENT_ID = os.getenv(
+    "KEYCLOAK_SWAGGER_CLIENT_ID",
+    "barrageai-swagger",
+)
+oauth2_scheme = OAuth2AuthorizationCodeBearer(
+    authorizationUrl=KEYCLOAK_AUTHORIZATION_URL,
+    tokenUrl=KEYCLOAK_TOKEN_URL,
+    scheme_name="KeycloakOAuth2",
+)
+jwks_client = jwt.PyJWKClient(KEYCLOAK_JWKS_URL, timeout=5)
+
+
+def require_access_token(token: Annotated[str, Depends(oauth2_scheme)]) -> dict[str, Any]:
+    try:
+        signing_key = jwks_client.get_signing_key_from_jwt(token).key
+        return jwt.decode(
+            token,
+            signing_key,
+            algorithms=["RS256"],
+            audience=KEYCLOAK_AUDIENCE,
+            issuer=KEYCLOAK_ISSUER,
+            options={"require": ["exp", "iat", "sub", "aud", "iss"]},
+        )
+    except PyJWKClientConnectionError as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Service d'authentification indisponible",
+        ) from error
+    except (PyJWKClientError, PyJWTError) as error:
+        raise HTTPException(
+            status_code=401,
+            detail="Jeton invalide ou expiré",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from error
 
 
 class PredictionResponse(BaseModel):
@@ -48,6 +107,10 @@ class PredictionService:
         report = json.loads(metrics_path.read_text(encoding="utf-8"))
         self.status = report["status"]
         self.warnings = report.get("warnings", [])
+        explainability = report.get("explainability")
+        if explainability is not None and not isinstance(explainability, dict):
+            raise ValueError("Rapport d'explicabilité invalide")
+        self.explainability: dict[str, Any] | None = explainability
         self.selected_model = report["selected_model_by_validation"]
         if self.selected_model not in MODEL_ARTIFACTS:
             raise ValueError(
@@ -129,6 +192,10 @@ def create_app(
             "des barrages marocains."
         ),
         version="0.1.0",
+        swagger_ui_init_oauth={
+            "clientId": KEYCLOAK_SWAGGER_CLIENT_ID,
+            "usePkceWithAuthorizationCodeGrant": True,
+        },
     )
     app.state.prediction_service = None
 
@@ -150,18 +217,27 @@ def create_app(
             request.app.state.prediction_service = service
         return service
 
-    service_dependency = Annotated[PredictionService, Depends(get_service)]
+    ServiceDependency: TypeAlias = Annotated[
+        PredictionService,
+        Depends(get_service),
+    ]
 
     @app.get("/health")
-    def health(service: service_dependency) -> dict[str, str]:
+    def health(service: ServiceDependency) -> dict[str, str]:
         return {"status": "ready", "selected_model": service.selected_model}
 
-    @app.get("/reservoirs")
-    def reservoirs(service: service_dependency) -> dict[str, list[str]]:
+    @app.get(
+        "/reservoirs",
+        dependencies=[Depends(require_access_token)],
+    )
+    def reservoirs(service: ServiceDependency) -> dict[str, list[str]]:
         return {"reservoirs": service.reservoir_names}
 
-    @app.get("/models/selected")
-    def selected_model(service: service_dependency) -> dict[str, Any]:
+    @app.get(
+        "/models/selected",
+        dependencies=[Depends(require_access_token)],
+    )
+    def selected_model(service: ServiceDependency) -> dict[str, Any]:
         return {
             "model": service.selected_model,
             "status": service.status,
@@ -170,12 +246,28 @@ def create_app(
         }
 
     @app.get(
+        "/models/explainability",
+        dependencies=[Depends(require_access_token)],
+    )
+    def model_explainability(service: ServiceDependency) -> dict[str, Any]:
+        if service.explainability is None:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Explicabilité indisponible : relancez "
+                    "src.modeling.compare_models."
+                ),
+            )
+        return service.explainability
+
+    @app.get(
         "/predictions/{reservoir}/next-day",
         response_model=PredictionResponse,
+        dependencies=[Depends(require_access_token)],
     )
     def predict_next_day(
         reservoir: str,
-        service: service_dependency,
+        service: ServiceDependency,
     ) -> PredictionResponse:
         try:
             forecast_date, predicted_rate = service.predict(reservoir)
