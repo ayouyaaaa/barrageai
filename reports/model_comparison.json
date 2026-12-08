@@ -96,8 +96,8 @@
       "artefact": "ridge.joblib"
     },
     "random_forest": {
-      "validation_mae_points": 0.479296,
-      "test_mae_points": 0.694719,
+      "validation_mae_points": 0.482606,
+      "test_mae_points": 0.695932,
       "test_observations": 85,
       "artefact": "random_forest.joblib"
     },

@@ -50,20 +50,20 @@ stages:
       size: 1279
     - path: params.yaml
       hash: md5
-      md5: 85643e6456f0898b5c498687a91524be
-      size: 117
+      md5: 8c2a3e6867d7a028e710995217bc829c
+      size: 198
     - path: requirements.txt
       hash: md5
-      md5: 35737435adcabf7dd75e4e6f9aa28608
-      size: 97
+      md5: 8dc5dd5edac36084af2d77246eff8ce2
+      size: 227
     - path: src/ingestion/load_postgres.py
       hash: md5
       md5: dfdce35ef5149ac80210c75831100130
       size: 6422
     - path: src/modeling/train_baseline.py
       hash: md5
-      md5: a856c5e899dba539a010f04ed2e10a2b
-      size: 11003
+      md5: 6945cf66bcb3fda94ec8a6be3ea76c36
+      size: 11012
     params:
       params.yaml:
         baseline:
@@ -87,3 +87,57 @@ stages:
       hash: md5
       md5: 3f0c344dcc1f0d01352590b6af796fe4
       size: 4541
+  compare_models:
+    cmd: python -m src.modeling.compare_models
+    deps:
+    - path: data/processed/barrages_journaliers.csv
+      hash: md5
+      md5: 509050423ce21a21bef7e2f270f10a28
+      size: 27525
+    - path: data/processed/quality_report.json
+      hash: md5
+      md5: 7a647d87ef8b44ac6cceade377771c4b
+      size: 1279
+    - path: params.yaml
+      hash: md5
+      md5: 8c2a3e6867d7a028e710995217bc829c
+      size: 198
+    - path: requirements.txt
+      hash: md5
+      md5: 8dc5dd5edac36084af2d77246eff8ce2
+      size: 227
+    - path: src/ingestion/load_postgres.py
+      hash: md5
+      md5: dfdce35ef5149ac80210c75831100130
+      size: 6422
+    - path: src/modeling/compare_models.py
+      hash: md5
+      md5: e17a6bb39a3c807ebf0c7c271db6dbbc
+      size: 17676
+    - path: src/modeling/train_baseline.py
+      hash: md5
+      md5: 6945cf66bcb3fda94ec8a6be3ea76c36
+      size: 11012
+    params:
+      params.yaml:
+        baseline.minimum_history_days: 365
+        baseline.test_fraction: 0.2
+        baseline.validation_fraction: 0.1
+        comparison:
+          max_lag_days: 7
+          automl_time_budget_seconds: 10
+          random_seed: 42
+    outs:
+    - path: models/comparison
+      hash: md5
+      md5: a1fb4982da50feb3447c64d04289b6e3.dir
+      size: 1083570
+      nfiles: 4
+    - path: reports/model_comparison.json
+      hash: md5
+      md5: fdb737b0e951ec82ca3e4443a8fc197d
+      size: 3331
+    - path: reports/model_comparison_predictions.csv
+      hash: md5
+      md5: 7bb122e9da087ef86b83a8467d1a9b0a
+      size: 22264
